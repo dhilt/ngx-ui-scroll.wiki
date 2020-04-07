@@ -1,0 +1,5 @@
+The UIScroll Workflow is the main part of the logic across the ngx-ui-scroll library. It defines the sequences of the processes that the Scroller super-entity goes through. It's a kind of state machine, where each process could be treated as separate state. The logic of this state machine is implemented completely separate from the other layers/entities: [src/component/workflow-transducer.ts](https://github.com/dhilt/ngx-ui-scroll/blob/master/src/component/workflow-transducer.ts).
+
+The following diagram should help to understand the implementation of the UIScroll Workflow transducer.
+
+![ngx-ui-scroll Workflow v7.1](https://user-images.githubusercontent.com/4365660/78610035-b06dac00-786c-11ea-9eb4-46f9c33e5152.png)
