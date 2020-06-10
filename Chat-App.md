@@ -4,9 +4,9 @@ Demo is available at https://stackblitz.com/edit/ngx-ui-scroll-chat-app.
 
 ## Basic scenarios
 
-Below is the diagram of 3 basic scenarios: **connect**, **scroll** and **push**. All scenarios are considered from the **User 1** point of view. That means that along with **User 2** there could be unlimited number of other users pushing unlimited number of messages into a channel.
+Below is the diagram of 3 basic scenarios: **connect**, **scroll** and **push**. All scenarios are considered from the **User 1** point of view. That means that along with **User 2** there could be unlimited number of other users pushing unlimited number of messages into a channel. Scenarios are placed in up-to-bottom sequence: 1 connect, 1 scroll and 2 pushes (backward and forward).
 
-![Chat App  Remote - Clients](https://user-images.githubusercontent.com/4365660/84277944-d1889c80-ab3c-11ea-8f1f-025cef7dfdc4.png)
+![Chat App  Remote - Clients](https://user-images.githubusercontent.com/4365660/84278891-f9c4cb00-ab3d-11ea-8d0b-85dcea1e7e2e.png)
 
 ### Connect 
 
