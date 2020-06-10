@@ -1,0 +1,1 @@
+Chat App. Demo is available at https://stackblitz.com/edit/ngx-ui-scroll-chat-app
