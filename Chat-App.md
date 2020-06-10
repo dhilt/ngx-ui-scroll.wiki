@@ -6,7 +6,7 @@ Demo is available at https://stackblitz.com/edit/ngx-ui-scroll-chat-app.
 
 Below is the diagram of 3 basic scenarios: **connect**, **scroll** and **push**. All scenarios are considered from the **User 1** point of view. That means that along with **User 2** there could be unlimited number of other users pushing unlimited number of messages into a channel.
 
-![Chat App  Remote - Clients](https://user-images.githubusercontent.com/4365660/84269175-85842a80-ab31-11ea-9c64-e0809ca254aa.png)
+![Chat App  Remote - Clients](https://user-images.githubusercontent.com/4365660/84277944-d1889c80-ab3c-11ea-8f1f-025cef7dfdc4.png)
 
 ### Connect 
 
@@ -17,8 +17,18 @@ Client App should _connect_ to a channel and receive initial messages. This depe
 
 Note, that the size of the initial set is less than (or rarely equal to) X. For example, if there are no messages in the remote channel storage or there are, say, only 3 messages, then N could be equal to X. But if there are X = 999 messages in the remote channel storage, then it seems a good decision to send only N = 10 last messages. In this case we'll have `{ items, total: 999 }` as the result of _connect_, where items array contains last 10 messages.
 
+So the App in the end of this phase will have `N` items started from `X - N` position: `[X - N .. X]`.
+
 ### Scroll
 
-When the Chat UI is initialized with first N messages, we may start scroll to retrieve and render more messages persisted in the remote channel storage. This is the second basic scenario which works eventually in response to user scroll. This is handled by the scroller engine, but in accordance with the API we need to implement and provide a method allowing to retrieve `count` items started from `index` position in the storage.
+When the Chat UI is initialized with last N messages, we may start scroll to retrieve and render more messages persisted in the remote channel storage. This is the second basic scenario which works eventually in response to user scroll. This is handled by the uiScroll engine automatically, but in accordance with the API we need to implement and provide a method allowing to retrieve `count` items started from `index` position in the storage.
 
-The diagram shows only 1 scroll event that results in requesting M items started from (X - M) position. The request will be triggered by the scroller via `datasource.get(X - M, M)` call. Basically, almost all scroll events are accomplished with internal `datasource.get` calls. We need just to implement the relationship between client App and remote channel storage to be able to get the exact portion of the data based on index-count approach.
+The diagram shows only 1 scroll event that results in requesting `M` items started from `(X - N - M)` position. Note, `X - N` came from the initial (connect) scenario. This request will be triggered by the scroller via `datasource.get(X - N - M, M)` call. Basically, almost all scroll events are accomplished with internal `datasource.get` calls. We need just to implement the relationship between client App and the remote channel storage to be able to get the exact portion of the data based on index-count approach.
+
+This way the App will have `N + M` items started from `X - (N + M)` position: `[X - N - M .. X]`.
+
+### Push
+
+Another user pushed his new message to our channel. The App should handle this event and inject this new message to the Chat UI. The uiScroll API allows it via `Adapter.append` method. We are assuming that this new message is the last one in the remote channel storage, so `X` is not the last index anymore, the last index is `X + 1` and the App should have `N + M + 1` items started from `X - (N + M)` position: `[X - N - M .. X + 1]`.
+
+If we'd want to response, the scenario will be the same. The client App pushes 1 more item to the remote channel storage which should notify other users. Simultaneously the App appends this message to the chat UI, so it has `N + M + 2` items started from `X - (N + M)` position: `[X - N - M .. X + 2]`.
