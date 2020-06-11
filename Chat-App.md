@@ -1,10 +1,13 @@
 # Chat App
 
-Demo is available at https://stackblitz.com/edit/ngx-ui-scroll-chat-app.
+Let's discuss how to build Chat App with ngx-ui-scroll.
+The end result is available at https://stackblitz.com/edit/ngx-ui-scroll-chat-app.
+
+What is Chat App UI? User checks in to a channel and receives some messages previously pushed to this channel (history). After initialization user can scroll up to retrieve old messages and can push new messages. Also, other users can push new messages to this channel, and the App should have a sort of subscription and update chat UI at runtime. This way we may highlight 3 basic scenarios.
 
 ## Basic scenarios
 
-Below is the diagram of 3 basic scenarios: **connect**, **scroll** and **push**. All scenarios are considered from the **User 1** point of view. That means that along with **User 2** there could be unlimited number of other users pushing unlimited number of messages into a channel. Scenarios are placed in up-to-bottom sequence: 1 _connect_, 1 _scroll_ and 2 _pushes_ (backward and forward).
+Below is the diagram of 3 basic scenarios: **connect**, **scroll** and **push**. _Connect_ means initialization of a given chat channel and receiving latest channel messages. _Scroll_ is the way to move back and forth through the channel history. _Push_ corresponds to sending and receiving new messages at runtime. All scenarios are considered from the **User 1** point of view. That means that along with **User 2** there could be unlimited number of other users pushing unlimited number of messages into a channel. Scenarios are placed in up-to-bottom sequence: 1 _connect_, 1 _scroll_ and 2 _pushes_ (backward and forward).
 
 ![Chat App  Remote - Clients](https://user-images.githubusercontent.com/4365660/84278891-f9c4cb00-ab3d-11ea-8d0b-85dcea1e7e2e.png)
 
