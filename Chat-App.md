@@ -77,3 +77,82 @@ This is also a part of `MessageService`. The cache has two purposes:
  - provide an access to initial set of items (and `total`) on the Chat UI initialization (_connect_)
  - provide quick access to items that were already requested from the remote channel storage on _scroll_
 
+### MessageService.initialize
+
+It seems reasonable that `onPush$` observable can be handled on _connect_ as well as the initial channel data request. It will emit lists of new items every time new messages arrive in the channel, but its initialization is a one-time event. So, we can try to accomplish two goals at once.
+
+```js
+initialize(channelMetaData) {
+  // connect and request the initial channel data
+  this.remoteService.connect(channelMetaData)
+    .subscribe(({ items, total }) => {
+      // store last channel messages in the service cache
+      items.forEach((item, i) =>
+      	// persisting index iterates from X - N to X
+      	// where X = total and N = items.length
+        this.persist(total - items.length + i, item)
+      );
+
+      // run onPush$ emitting process
+      this.remoteService.newData$
+        .subscribe(items => {
+          // store new channel messages in the cache
+          items.forEach((item, i) =>
+            // persisting index just increases from X1 to X1 + N1
+            // where X1 is current lastIndex and N1 = items.length
+            this.cache.set(this.lastIndex + 1, item)
+          );
+          // on-push emitter
+          this.onPush$.next(items);
+      });
+  });
+}
+```
+
+So when the initialization is done, the App has
+
+ - some last messages in the `MessageService` cache
+ - the position of the last message stored as `lastIndex`
+ - new messages emitter, which also persists new data and maintain the last position at runtime
+
+### MessageService.request
+
+This method implements regular data requests based on index-count approach in accordance with _scroll_ scenario. It uses internal cache storage to avoid duplicate calls. The cache optimization could be more complicated than the one presented here, it may include merges for example. But here we use cached data only if it covers the entire request.
+
+```ts
+takeFromCache(index: number, count: number): null | Item[] {
+  const cached: Item[] = [];
+  for (let i = index; i < index + count; i++) {
+    const item = this.cache.get(i);
+    if (item) {
+      cached.push(item);
+    }
+  }
+  return cached.length === count ? cached : null;
+}
+```
+
+Very simple, but this lets us to reduce efforts... The next point is the `request` method which uses `takeFromCache` method  and requests `count` items started from `index` position. If the cache can't help, `RemoteService.retrieve` fake method is called.
+
+```ts
+request(index: number, count: number): Observable<Item[]> {
+  // try cache
+  const cached = this.takeFromCache(index, count);
+  if (cached) {
+    console.log(`taken from cache (${count})`);
+    return of(cached);
+  }
+  // request
+  return this.remoteService.retrieve(index, count)
+    .pipe( // response caching
+      tap(items =>
+        items.forEach((item, i) =>
+          // RemoteService should guarantee `index` consistency
+          this.cache.set(index + i, item)
+        )
+      )
+    );
+}
+```
+
+We assume that `RemoteService` returns an observable which can be a) transferred as is to the `MessageService.request` method caller, b) intercepted via `RxJs` operator `tap` to provide caching.
