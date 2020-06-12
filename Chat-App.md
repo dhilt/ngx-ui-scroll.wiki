@@ -47,3 +47,11 @@ If we'd want to response, the scenario will be the same. The client App _pushes_
  - **onPush$**: corresponds to _push_ scenario. An observable of `Subject<Item[]>` type that delivers new messages pushed to the channel at runtime.
 
 On top of these requirements we need to arrange a sort of local storage, which will be responsible for caching data from the remote channel and provide fast access to messages that were already received. Let's use javascript `Map` for this: `Map<number, Item>`, where the key (number) is position of the item in the channel item list. Also, we'll need `lastIndex` property, which is the position of the last message in the remote channel.
+
+## Remote Service
+
+Trying to be as abstract as possible, let's suppose we have another service providing necessary API to deal with the remote channel. This service incapsulates all backend-specific operations. No matter what the backend we have (RESTful API, GraphQL, Firebase etc), we'll only put here what is directly related to MessageService and its requirements.
+
+For example, from the backend perspective there may be no difference between the initial and the common data requests, but the Remote service abstraction hides the equality in this case and provides two different methods a) returning `{ items, total }` observable for _connect_ scenario, b) returning a list of `items` for _scroll_ scenario.
+
+The same happens with on-push notifications. It might be custom socket implementation or some out-of-box solution (like firebase `.on`), but here we'll use `RemoteService.newData$` observable which is supposed to be notifications provider. It might seem that the logic of `RemoteService` duplicates the logic of `MessageService` in the demo App, but `MessageService` is a skeleton, while `RemoteService` should be completely re-written depending on the App needs. Re-written or even inlined into `MessageService`.
