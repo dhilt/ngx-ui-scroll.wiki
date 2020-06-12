@@ -35,3 +35,15 @@ This way the App will have `N + M` items started from `X - (N + M)` position: `[
 Another user _pushes_ his new message to our channel. The App should handle this event and inject this new message to the Chat UI. The uiScroll API allows it via `Adapter.append` method. We are assuming that this new message is the last one in the remote channel storage, so `X` is not the last index anymore, the last index is `X + 1` and the App should have `N + M + 1` items started from `X - (N + M)` position: `[X - N - M .. X + 1]`.
 
 If we'd want to response, the scenario will be the same. The client App _pushes_ 1 more item to the remote channel storage which should notify other users. Simultaneously the App appends this message to the chat UI, so it has `N + M + 2` items started from `X - (N + M)` position: `[X - N - M .. X + 2]`.
+
+## Message Service
+
+3 scenarios described above are translated into 3 requirements that can be met as a part of a single service. So, let it be `MessageService` and let it implement following public entities:
+
+ - initialize(): corresponds to _connect_ scenario. A method designed for connecting to a given channel and getting some last messages from its history. It should receive and store a) an array of last N items in the channel, b) a number of items in the channel at the moment of initialization.
+
+ - request(index, count): corresponds to _scroll_ scenario. A method designed to receive a fixed portion of channel messages specified by the arguments. It should return `count` messages started from `index` position in assumption that the first index is 0 and the last index at the moment of initialization is `total - 1`. The return value should be an observable of item list: `Observable<Item[]>`.
+
+ - onPush$: corresponds to _push_ scenario. An observable of `Subject<Item[]>` type that delivers new messages pushed to the channel at runtime.
+
+On top of these requirements we need to arrange a sort of local storage, which will be responsible for caching data from the remote channel and provide fast access to messages that were already received. Let's use javascript `Map` for this: `Map<number, Item>`, where the key (number) is position of the item in the channel item list. Also, we'll need `lastIndex` property, which is the position of the last message in the remote channel.
