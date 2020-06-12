@@ -46,8 +46,6 @@ If we'd want to response, the scenario will be the same. The client App _pushes_
 
  - **onPush$**: corresponds to _push_ scenario. An observable of `Subject<Item[]>` type that delivers new messages pushed to the channel at runtime.
 
-On top of these requirements we need to arrange a sort of local storage, which will be responsible for caching data from the remote channel and provide fast access to messages that were already received. Let's use javascript `Map` for this: `Map<number, Item>`, where the key (number) is position of the item in the channel item list. Also, we'll need `lastIndex` property, which is the position of the last message in the remote channel.
-
 ### Remote Service
 
 Trying to be as abstract as possible, let's suppose we have another service providing necessary API to deal with the remote channel. This service incapsulates all backend-specific operations. No matter what the backend we have (RESTful API, GraphQL, Firebase etc), we'll only put here what is directly related to MessageService and its requirements.
@@ -57,4 +55,25 @@ For example, from the backend perspective there may be no difference between the
 The same happens with on-push notifications. It might be custom socket implementation or some out-of-box solution (like firebase `.on`), but here we'll use `RemoteService.newData$` observable which is supposed to be notifications provider.
 
 It might seem that the logic of `RemoteService` duplicates the logic of `MessageService` in the demo App, but `MessageService` is a skeleton with fixed API, while `RemoteService` should be completely re-written depending on the App needs. Re-written or even inlined into `MessageService`, so it can be treated as a part of `MessageService`.
+
+### Cache
+
+On top of the requirements listed above we need to arrange a sort of local storage, which will be responsible for caching data from the remote channel and provide fast access to messages that were already received. Let's use javascript `Map` for this: `Map<number, Item>`, where the key (number) is position of the item in the channel item list. Also, we'll need `lastIndex` property, which is the position of the last message in the remote channel. By adding items to cache we need to take care of `lastIndex` consistency. It could be easily done with the following approach:
+
+```ts
+lastIndex = -1;
+private cache = new Map<number, Item>();
+
+private persist(index: number, item: Item) {
+  this.cache.set(index, item);
+  if (index > this.lastIndex) {
+    this.lastIndex = index;
+  }
+}
+```
+
+This is also a part of `MessageService`. The cache has two purposes:
+
+ - provide an access to initial set of items (and `total`) on the Chat UI initialization (_connect_)
+ - provide quick access to items that were already requested from the remote channel storage on _scroll_
 
