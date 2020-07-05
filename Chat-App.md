@@ -100,7 +100,7 @@ initialize(channelMetaData) {
           items.forEach((item, i) =>
             // persisting index just increases from X1 to X1 + N1
             // where X1 is current lastIndex and N1 = items.length
-            this.cache.set(this.lastIndex + 1, item)
+            this.persist(this.lastIndex + 1, item)
           );
           // on-push emitter
           this.onPush$.next(items);
@@ -148,7 +148,7 @@ request(index: number, count: number): Observable<Item[]> {
       tap(items =>
         items.forEach((item, i) =>
           // RemoteService should guarantee `index` consistency
-          this.cache.set(index + i, item)
+          this.persist(index + i, item)
         )
       )
     );
