@@ -3,3 +3,7 @@ The UIScroll Workflow is the main part of the logic across the ngx-ui-scroll lib
 The following diagram should help to understand the implementation of the UIScroll Workflow transducer.
 
 ![ngx-ui-scroll Workflow v7.1](https://user-images.githubusercontent.com/4365660/78610035-b06dac00-786c-11ea-9eb4-46f9c33e5152.png)
+
+The Inner Loop details are presented separately:
+
+![ngx-ui-scroll Workflow v7.2 Inner Loop](https://user-images.githubusercontent.com/4365660/99879308-2fa5c980-2c1d-11eb-9e22-fb588b8fd823.png)
