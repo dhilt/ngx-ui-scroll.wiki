@@ -6,4 +6,4 @@ The following diagram should help to understand the implementation of the UIScro
 
 The Inner Loop details are presented separately:
 
-![ngx-ui-scroll Workflow v7.2 Inner Loop](https://user-images.githubusercontent.com/4365660/99879308-2fa5c980-2c1d-11eb-9e22-fb588b8fd823.png)
+![ngx-ui-scroll Workflow v7.2 Inner Loop](https://user-images.githubusercontent.com/4365660/99895996-910d7d00-2c9d-11eb-933f-6482b242c0f5.png)
