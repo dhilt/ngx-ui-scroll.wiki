@@ -24,7 +24,7 @@ So the App in the end of this phase will have `N` items started from `X - N` pos
 
 ### Scroll
 
-When the Chat UI is initialized with last N messages, we may start _scroll_ to retrieve and render more messages persisted in the remote channel storage. This is the second basic scenario which runs from time to time in response to user _scroll_. This is handled by the uiScroll engine automatically, but in accordance with the API we need to implement and provide a method allowing to retrieve `count` items started from `index` position in the storage.
+When the Chat UI is initialized with last N messages, we may start _scroll_ to retrieve and render more messages persisted in the remote channel storage. This is the second basic scenario which runs from time to time in response to user _scroll_. This is handled by the uiScroll engine automatically, but in accordance with the Datasource API we need to implement and provide `get` method which can retrieve `count` items started from `index` position from the remote storage.
 
 The diagram shows only 1 _scroll_ event that results in requesting `M` items started from `(X - N - M)` position. Note, `X - N` came from the initial (_connect_) scenario. This request will be triggered by the scroller via `datasource.get(X - N - M, M)` call. Basically, almost all _scroll_ events are accomplished with internal `datasource.get` calls. We need just to implement the relationship between client App and the remote channel storage to be able to get the exact portion of the data based on index-count approach.
 
