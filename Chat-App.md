@@ -1,7 +1,7 @@
 # Chat App
 
 Let's discuss how to build Chat App with ngx-ui-scroll.
-The end result is available at https://stackblitz.com/edit/ngx-ui-scroll-chat-app.
+The end result is available at https://stackblitz.com/edit/ngx-ui-scroll-chat-app-2.
 
 What is Chat App UI? User checks in to a channel and receives some messages previously pushed to this channel (history). After initialization user can scroll up to retrieve old messages and can push new messages. Also, other users can push new messages to this channel, and the App should have a sort of subscription and update chat UI at runtime. This way we may highlight 3 basic scenarios.
 
