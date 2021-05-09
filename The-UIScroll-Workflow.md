@@ -1,4 +1,4 @@
-**This doc is outdated**. This is for ngx-ui-scroll v1.11.1 and lower. Since ngx-ui-scroll v2.0.0 the Workflow lives inside vscroll project and the actual information regarding the Workflow can be taken from the **[vscroll Workflow wiki page](https://github.com/dhilt/vscroll/wiki/VScroll-Workflow)**.
+**This doc is outdated**. This is for ngx-ui-scroll v1.11.1 and lower. Since ngx-ui-scroll v2.0.0 (March, 2021) the Workflow lives inside vscroll project and the actual information regarding the Workflow can be taken from the **[vscroll Workflow wiki page](https://github.com/dhilt/vscroll/wiki/VScroll-Workflow)**.
 
 ________
 
